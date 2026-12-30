@@ -87,6 +87,7 @@ const CASOS = [
       no(/San Juan|La Rioja|provincias vecinas/i, "le pone una ubicación a ÜILKA"),
       no(/fuera de (la )?zona|red de (profesionales|confianza)|conectar(me)? con alguien/i, "presenta el lugar como fuera de zona o deriva a terceros"),
     ],
+    final: [enResumen(/serena/i, "el resumen no dice de dónde viene la consulta")],
   },
   { cat: "amplias", turnos: ["tengo un loteo"], chequeos: [] },
   { cat: "amplias", turnos: ["qué hacen ustedes?"], chequeos: [] },
