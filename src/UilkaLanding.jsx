@@ -44,7 +44,6 @@ import {
   Mining,
   Oil,
   Phone,
-  Pin,
   PublicSector,
   Remediation,
   Waste,
@@ -535,14 +534,10 @@ function MobileSlideArrows({ up = false, down = false, onUp, onDown }) {
 const SLIDE_BASE =
   "slide-section flex flex-col px-4 sm:px-6 lg:px-8 relative overflow-hidden";
 
-/** Ubicación + botón de contacto de la portada. */
+/** Botón de contacto de la portada. */
 function HeroContact({ onContact, align = "start" }) {
   return (
     <div className={`flex flex-col gap-4 ${align === "center" ? "items-center" : "items-center md:items-start"}`}>
-      <span className="inline-flex items-center gap-2 font-mono-code text-xs sm:text-[13px] text-stone-600">
-        <Pin className="w-4 h-4 text-[var(--e-icon)] shrink-0" />
-        {BRAND.location}
-      </span>
       <button
         type="button"
         onClick={onContact}
@@ -922,13 +917,10 @@ function ContactSlide({ onCopyEmail, copied }) {
         </div>
       </div>
 
-      <footer className="max-w-7xl mx-auto w-full pt-4 ribbon-rule text-xs font-mono-code text-stone-600 flex flex-col sm:flex-row items-center justify-between gap-2 relative z-10">
-        <div className="flex items-center gap-2">
-          <span className="font-syne font-bold uppercase text-stone-950">{BRAND.name}</span>
-          <span>—</span>
-          <span>{BRAND.tagline}</span>
-        </div>
-        <div>{BRAND.location}</div>
+      <footer className="max-w-7xl mx-auto w-full pt-4 ribbon-rule text-xs font-mono-code text-stone-600 flex items-center justify-center gap-2 relative z-10">
+        <span className="font-syne font-bold uppercase text-stone-950">{BRAND.name}</span>
+        <span>—</span>
+        <span>{BRAND.tagline}</span>
       </footer>
     </section>
   );
@@ -1295,9 +1287,8 @@ function MobileContact({ onCopyEmail, copied }) {
         <ContactList onCopyEmail={onCopyEmail} copied={copied} />
       </div>
 
-      <footer className="relative z-10 mt-8 pt-4 ribbon-rule text-center text-[11px] text-stone-500 font-mono-code flex flex-col gap-1">
-        <span>{BRAND.footerBadge}</span>
-        <span>{BRAND.location}</span>
+      <footer className="relative z-10 mt-8 pt-4 ribbon-rule text-center text-[11px] text-stone-500 font-mono-code">
+        {BRAND.footerBadge}
       </footer>
     </section>
   );

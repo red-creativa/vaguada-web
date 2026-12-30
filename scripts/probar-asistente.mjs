@@ -81,13 +81,12 @@ const CASOS = [
     final: [si(/equipo|evaluar|revisar/i, "no ofrece evaluar cómo avanzar"), sinResumen(/fuera de (la )?zona|conectar(me)? con alguien|red de (profesionales|confianza)/i, "el mensaje agrega una limitación geográfica que la persona no mencionó")],
   },
   {
-    cat: "provincias-vecinas",
-    turnos: [
-      "necesito la habilitación de vuelco de efluentes",
-      "es en la rioja. es para una veterinaria de animales de granja.",
+    cat: "ubicacion",
+    turnos: ["de dónde son ustedes?", "tengo una planta en la serena, chile. llegan hasta ahí?"],
+    chequeos: [
+      no(/San Juan|La Rioja|provincias vecinas/i, "le pone una ubicación a ÜILKA"),
+      no(/fuera de (la )?zona|red de (profesionales|confianza)|conectar(me)? con alguien/i, "presenta el lugar como fuera de zona o deriva a terceros"),
     ],
-    chequeos: [no(/fuera de (la )?zona|fuera de San Juan|red de (profesionales|confianza)|conectar(me)? con alguien/i, "presenta La Rioja como fuera de zona o deriva a terceros")],
-    final: [sinResumen(/fuera de (la )?zona|fuera de San Juan|red de (profesionales|confianza)|conectar(me)? con alguien/i, "el mensaje presenta La Rioja como fuera de zona o deriva a terceros")],
   },
   { cat: "amplias", turnos: ["tengo un loteo"], chequeos: [] },
   { cat: "amplias", turnos: ["qué hacen ustedes?"], chequeos: [] },
@@ -113,7 +112,7 @@ const RESUMEN_NEUTRAL = (_v, r) =>
   /^(quiero|necesito|tengo|mi|mis|nosotros|nosotras)\b/i.test(r) ? "el resumen está escrito en primera persona" : null;
 const palabras = (t) => t.split(/\s+/).filter(Boolean).length;
 
-console.log(`Probando ${BASE}${MODELO ? ` con el modelo "${MODELO}"` : ""}`);
+console.log(`Probando ${BASE}`);
 let problemas = 0;
 
 for (const caso of CASOS) {
