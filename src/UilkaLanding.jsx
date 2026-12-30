@@ -50,7 +50,7 @@ import {
   Water,
 } from "./icons";
 import { AREAS, BRAND, CONTACT, SECTORS, TEAM } from "./contenido";
-import { Bubbles, Microscope } from "./decoracion";
+import { Microscope } from "./decoracion";
 import { AssistantToggle, AssistantView } from "./asistente/Asistente";
 import "./uilka.css";
 
@@ -603,7 +603,7 @@ function AreasSlide({ pageIndex, pageCount, flippedIds, onToggle }) {
 
   return (
     <section className={`${SLIDE_BASE} justify-center slide-bg-tint py-8 sm:py-10`}>
-      <Bubbles />
+      <Microscope />
       <div className="absolute inset-0 opacity-[0.045] pointer-events-none flex flex-wrap gap-20 p-8 justify-around items-center text-stone-900 select-none">
         {Array.from({ length: 12 }).map((_, i) => (
           <ValleyMark key={i} className="w-24 h-24" />
@@ -1056,8 +1056,8 @@ function MobileAreasCarousel() {
   }, []);
 
   return (
-    <section className="relative px-4 py-14">
-      <Bubbles />
+    <section className="relative min-h-full shrink-0 flex flex-col justify-center px-4 py-14">
+      <Microscope />
       <div className="absolute inset-0 overflow-hidden opacity-[0.045] pointer-events-none flex flex-wrap gap-8 p-4 justify-around items-center text-stone-900 select-none">
         {Array.from({ length: 12 }).map((_, i) => (
           <ValleyMark key={i} className="w-16 h-16" />
@@ -1219,7 +1219,7 @@ function MobileSectors() {
 
 function MobileTeam() {
   return (
-    <section className="relative isolate overflow-hidden px-4 py-14">
+    <section className="relative isolate overflow-hidden min-h-full shrink-0 flex flex-col justify-center px-4 py-14">
       <Microscope className="-z-10" />
       <div className="flex items-center gap-2 mb-1">
         <span className="w-5 h-[3px] ribbon-gradient" />

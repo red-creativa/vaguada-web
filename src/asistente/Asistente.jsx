@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Chat, Check, Close, Copy, Mail, Phone, Send, Shield, Spark } from "../icons";
 import { BRAND, CONTACT } from "../contenido";
-import { Bubbles, Microscope } from "../decoracion";
+import { Microscope } from "../decoracion";
 
 const PRIVACY = "La conversación no se guarda en el sitio, pero se envía a Gemini para responder. En el nivel gratuito Google puede usarla para mejorar sus productos y revisarla; no compartas datos sensibles.";
 const MAX_USER_TURNS = 12;
@@ -552,7 +552,6 @@ export function AssistantView({ active = true }) {
   return (
     <div className="relative isolate h-[100dvh] flex flex-col slide-bg-light overflow-hidden selection:bg-[#bfe9f5] selection:text-[#0f2a33]">
       <Microscope className="-z-10" />
-      <Bubbles className="-z-10" />
 
       <header className="shrink-0 h-16 px-4 sm:px-6 flex items-center gap-3">
         <span className="font-syne text-lg uppercase text-[var(--e-text)]">{BRAND.name}</span>
